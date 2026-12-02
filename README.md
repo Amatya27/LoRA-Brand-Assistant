@@ -443,8 +443,3 @@ python run_brand_assistant.py \
   --server-load-ledger outputs/server_load_ledger.jsonl \
   --company "Airbnb"
 ```
-## Guides
-- [SETUP.md](SETUP.md) — environment setup (Phase 0)
-- [DATASET_PIPELINE.md](DATASET_PIPELINE.md) — building the training dataset (Phase 1)
-- [PHASE2_RESULTS.md](PHASE2_RESULTS.md) — LoRA training results (Phase 2)
-- [docs/phase3_inference.md](docs/phase3_inference.md) — inference, run records, base vs adapter (Phase 3)
