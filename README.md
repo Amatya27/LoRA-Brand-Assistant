@@ -14,7 +14,7 @@ person, who makes the send decision. Everything runs locally on Apple Silicon wi
 ## Final branch and commit
 
 - **Final branch:** `main`
-- **Final commit:** `main` @ `<merge commit of the final cleanup PR, to be filled after merge>`
+- **Final commit:** `main` @ [`ec98203`](https://github.com/Amatya27/LoRA-Brand-Assistant/commit/ec98203b7321b50f431bd3a4ee6236923614892f) (merge of [PR #9](https://github.com/Amatya27/LoRA-Brand-Assistant/pull/9), the final code and results; later commits only update this README)
 - **Key commit per phase:**
 
 | Phase | Key commit |
