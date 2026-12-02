@@ -1,0 +1,87 @@
+{
+  "schema_version": "brandpilot.audit.v3",
+  "company_id": "spindrift",
+  "bound_to": {
+    "packet_sha256": "3fbce4c0e934fb5e651222bdd816df49fdf9ddc6664f446b69b036596d0d6eeb",
+    "prompt_sha256": "c827cd239170c6386b29ae0a38a102343caaa1433b9a941c53c2413877751d80",
+    "completion_sha256": "20fc076786ec9cd7093fbf7ca243776b95ed4a876dfe869cb42a7cf55bff730a",
+    "reviewer_config_sha256": "4a85728c219f1a72b4a916930e5b6bfefc827fdcaaf1155e130e5bd423475eb8"
+  },
+  "reviewer_config": {
+    "reviewer_prompt_version": "brandpilot.reviewer.v3.1",
+    "reviewer_system_sha256": "80ff2e308939fe6f88f68a80381a72dca71e2a7853d240ee299a9f5bdecdaaea",
+    "model": "mlx-community/gemma-3-12b-it-4bit",
+    "api_base": "http://localhost:8080/v1",
+    "temperature": 0.0,
+    "max_tokens": 4096
+  },
+  "deterministic": {
+    "errors": [],
+    "warnings": []
+  },
+  "raw_response_sha256": "3cac007e0ebc87c016f12fce8ad23ac4ee6a9ff4b8193456074891e2e494deb9",
+  "raw_response": "```json\n{\n  \"identity_ok\": true,\n  \"claims\": [\n    {\n      \"claim_id\": \"C1\",\n      \"verdict\": \"supported\",\n      \"passage_ids\": [\n        \"P1\"\n      ],\n      \"quote\": \"We launched a direct-to-consumer experience to bring the full real fruit lineup to the masses.\",\n      \"issues\": [],\n      \"reason\": \"The passage explicitly states Spindrift launched a direct-to-consumer experience.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"verdict\": \"supported\",\n      \"passage_ids\": [\n        \"P5\"\n      ],\n      \"quote\": \"the company rewards their dedication with free merch and products.\",\n      \"issues\": [],\n      \"reason\": \"The passage describes how Spindrift rewards dedicated fans, indicating active promotion.\"\n    },\n    {\n      \"claim_id\": \"C3\",\n      \"verdict\": \"supported\",\n      \"passage_ids\": [\n        \"P5\"\n      ],\n      \"quote\": \"the Spinfluencer program is still small, obsessive fans like these have helped Spindrift grow to $100 million in sales as of 2020.\",\n      \"issues\": [],\n      \"reason\": \"The passage directly mentions a Spinfluencer program.\"\n    },\n    {\n      \"claim_id\": \"C4\",\n      \"verdict\": \"supported\",\n      \"passage_ids\": [\n        \"P7\"\n      ],\n      \"quote\": \"CHECK OUT OUR COLLAB WITH DAK PRESCOTT!\",\n      \"issues\": [],\n      \"reason\": \"The passage explicitly mentions a collaboration with Dak Prescott.\"\n    },\n    {\n      \"claim_id\": \"C5\",\n      \"verdict\": \"supported\",\n      \"passage_ids\": [\n        \"P10\"\n      ],\n      \"quote\": \"focusing on the \\\"Just sparkling water & real squeezed fruit. Yup, that’s it\\\" narrative.\",\n      \"issues\": [],\n      \"reason\": \"The passage describes Spindrift's marketing as focusing on simplicity and real fruit.\"\n    }\n  ],\n  \"unmarked_factual_statements\": [],\n  \"absence_as_weakness\": []\n}\n```",
+  "review": {
+    "identity_ok": true,
+    "claims": [
+      {
+        "claim_id": "C1",
+        "verdict": "supported",
+        "passage_ids": [
+          "P1"
+        ],
+        "quote": "We launched a direct-to-consumer experience to bring the full real fruit lineup to the masses.",
+        "issues": [],
+        "reason": "The passage explicitly states Spindrift launched a direct-to-consumer experience."
+      },
+      {
+        "claim_id": "C2",
+        "verdict": "supported",
+        "passage_ids": [
+          "P5"
+        ],
+        "quote": "the company rewards their dedication with free merch and products.",
+        "issues": [],
+        "reason": "The passage describes how Spindrift rewards dedicated fans, indicating active promotion."
+      },
+      {
+        "claim_id": "C3",
+        "verdict": "supported",
+        "passage_ids": [
+          "P5"
+        ],
+        "quote": "the Spinfluencer program is still small, obsessive fans like these have helped Spindrift grow to $100 million in sales as of 2020.",
+        "issues": [],
+        "reason": "The passage directly mentions a Spinfluencer program."
+      },
+      {
+        "claim_id": "C4",
+        "verdict": "supported",
+        "passage_ids": [
+          "P7"
+        ],
+        "quote": "CHECK OUT OUR COLLAB WITH DAK PRESCOTT!",
+        "issues": [],
+        "reason": "The passage explicitly mentions a collaboration with Dak Prescott."
+      },
+      {
+        "claim_id": "C5",
+        "verdict": "supported",
+        "passage_ids": [
+          "P10"
+        ],
+        "quote": "focusing on the \"Just sparkling water & real squeezed fruit. Yup, that’s it\" narrative.",
+        "issues": [],
+        "reason": "The passage describes Spindrift's marketing as focusing on simplicity and real fruit."
+      }
+    ],
+    "unmarked_factual_statements": [],
+    "absence_as_weakness": []
+  },
+  "review_validation_errors": [],
+  "status": "pass",
+  "reasons": [],
+  "created_at": "2026-11-22T23:39:57+00:00",
+  "audit_sha256": "ebc58cfd934dc2238093e486487999a47a76744467a33b2a0acfc7ab5c9b6535",
+  "dismissed_reviewer_flags": []
+}
