@@ -1,3 +1,7 @@
+> **Paused (21 Nov 2026).** The v2 export in `data/mlx_brand_assistant/` contains wrong-company and
+> untraceable evidence and must not be used for retraining. It is preserved as a baseline.
+> The repaired pipeline is documented in `PHASE1_V3.md`; pilot results are in `PHASE1_V3_PILOT_REPORT.md`.
+
 # DATASET_PIPELINE.md: Building the Dataset (Phase 1)
 
 How to turn a list of companies into a train/valid/test dataset for LoRA
@@ -194,3 +198,56 @@ ungrounded answer (a hallucination).
   JSON is well-formed, not that the claims are grounded. Human curation
   (Phase 1.3) is the real quality gate.
 - **Empty-evidence packets must be dropped before labeling** (see above).
+
+---
+
+## Version 2: real data only (supersedes steps 1.2 to 1.4 above)
+
+The first dataset was built with rules that required every field to be filled, so the
+teacher sometimes wrote marketing claims from privacy-policy text or from nothing. Version 2
+removes every place that forced an answer:
+
+| Where | Before | Now |
+|---|---|---|
+| Retrieval scoring (`brand_assistant_rag.py`) | privacy/cookie/legal text could rank as evidence | such passages are excluded; marketing passages are promoted |
+| Prompt rules (`build_prompt`) | "3 to 5 strategy points", "exactly 2 or 3 gaps" | "up to", zero is valid, `INSUFFICIENT_EVIDENCE` allowed |
+| Validator (`validate_output`) | empty gaps or citations were errors | abstention is valid when `evidence_status` is `insufficient` |
+| Labeler (`make_labels.py`) | every packet was labeled | a packet with no evidence gets no label; citations must resolve |
+| Dataset build (`build_dataset.py`) | schema-valid and approved | also needs a passing grounding audit |
+
+Order of work:
+
+```bash
+python make_labels.py      # teacher writes labels, abstaining where evidence is missing
+python audit_labels.py     # judge checks every stated claim against the evidence
+python review_labels.py    # a person reviews label, audit verdict and evidence side by side
+python build_dataset.py    # only verified labels are written; see manifest.json
+```
+
+To repair a label the audit marked `fix`: edit `data/labeled/<company>.json` and remove or
+correct the unsupported claim inside `completion`, delete `data/audits/<company>.json`, and
+run `python audit_labels.py` again. Labels marked `reject` are left out; re-retrieve that
+company if better evidence may exist.
+
+Abstained labels are kept in the training data on purpose, so the model learns to say
+`INSUFFICIENT_EVIDENCE` instead of guessing.
+
+## Version 2: final result
+
+Steps run, in order:
+1. bash retrieve_all.sh (web evidence for each company; privacy and legal text filtered out)
+2. python update_gap_rule.py (puts the scoped gap rule into every saved prompt)
+3. python make_labels.py (teacher writes labels; says INSUFFICIENT_EVIDENCE instead of guessing)
+4. python audit_labels.py, then python prune_labels.py, repeated until no "fix" labels remain
+   (unsupported claims are deleted, never rewritten; no supported gap means no email)
+5. python review_labels.py (human approval of every label)
+6. python build_dataset.py (stratified 70/10/20 split, so pitch emails reach every split)
+
+Final numbers:
+- 150 companies searched, 142 with evidence, 141 labeled (1 failed twice and was left out)
+- Every stated claim supported by the evidence (audit groundedness 1.00), all 141 human approved
+- 22 labels have a supported gap and pitch email; 119 say there was not enough evidence for a gap
+- Split: train 98 (15 with pitch), valid 14 (2 with pitch), test 29 (5 with pitch)
+
+A gap means "not seen in the sources reviewed", not "the company does not do this".
+Known limit: only 22 pitch examples, because public web evidence rarely supports a specific gap.
